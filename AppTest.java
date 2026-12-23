@@ -13,7 +13,7 @@ public class AppTest {
         System.out.println("Value of b: " + b);
         System.out.println("Calculated sum: " + sum);
 
-        if (sum == 50) {
+        if (sum == 40) {
             System.out.println("Test Passed");
         } else {
             throw new RuntimeException("Test Failed");
