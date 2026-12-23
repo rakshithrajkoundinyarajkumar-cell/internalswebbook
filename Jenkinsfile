@@ -1,25 +1,26 @@
+
 pipeline {
-  agent any 
-  
-  stages {
-    
-    stage('Checkout') {
-      
-      step {
-        checkout scm
-      }
-    }
-    
-    stage('Build') {
-      step{
-        echo 'Compining'
-        bat 'Javac App.java AppTest.java'
-      }
-    }
-    stage('Test') {
-      step {
-        echo 'testing'
-        bat 'java -cp . AppTest'
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Compiling Java application'
+                bat 'javac App.java AppTest.java'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Executing automated tests'
+                bat 'java -cp . AppTest'
             }
         }
 
@@ -29,8 +30,9 @@ pipeline {
                bat 'java -cp . App'
             }
         }
-  }
-  post {
+    }
+
+    post {
         success {
             echo 'CI Pipeline completed successfully'
         }
@@ -40,4 +42,3 @@ pipeline {
         }
     }
 }
-    
